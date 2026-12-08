@@ -133,11 +133,11 @@
 			}
 			lastNotification = new window.Notification(title, {
 				body: body,
-				tag: notificationType,
-				//renotify: true,
+				tag: notificationType + "-" + target,
+				renotify: true,
 				icon: window.mx.appUrl + "img/PortalSolution_UI$Images$DGX_Roboter_Bop_winkt_h1440.png",
 				requireInteraction: true
-			});
+			} as NotificationOptions & { renotify?: boolean });
 			if (target) {
 				lastNotification.onclick = () => {
 					window.focus();
